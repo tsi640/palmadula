@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6f78">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Installierbare Reise-App für Sardinien 2026: Palmadula, Alghero, Stintino, Capo Caccia und Castelsardo.">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sardinien 2026">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynh3Z1YtKZ0wXc7pPYYqr9pTfYJw=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+
+  <title>Sardinien 2026 · Reise-App</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" aria-label="Kopfbereich">
+      <div>
+        <p class="eyebrow">PALMADULA · NORDWEST-SARDINIEN</p>
+        <h1>Sardinien 2026</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="Darstellung wechseln">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="installTopButton" class="icon-button install-trigger" type="button" aria-label="App installieren">
+          <i class="fa-solid fa-arrow-down-to-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="view active" aria-labelledby="homeTitle">
+        <div class="hero-card">
+          <img src="assets/hero-sardinia.svg" alt="Illustrierte sardische Küstenlandschaft" class="hero-image">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-badge"><i class="fa-solid fa-users"></i> 3 Freunde · Mietwagen</span>
+            <h2 id="homeTitle">Meer, Städte und Abenteuer</h2>
+            <p>13.–20. August 2026 · Le Palme Holidays in Palmadula</p>
+            <div class="hero-flight-row">
+              <div><strong>FRA</strong><span>04:55</span></div>
+              <i class="fa-solid fa-plane"></i>
+              <div><strong>OLB</strong><span>06:40</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="countdown-card" aria-live="polite">
+          <div>
+            <span class="small-label">Countdown bis Abflug</span>
+            <strong id="countdownValue">Wird berechnet …</strong>
+          </div>
+          <div class="countdown-icon"><i class="fa-solid fa-suitcase-rolling"></i></div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card nav-jump" data-target="plan" type="button">
+            <span class="quick-icon coral"><i class="fa-solid fa-calendar-days"></i></span>
+            <span><strong>8 Tage</strong><small>Reiseplan</small></span>
+          </button>
+          <button class="quick-card nav-jump" data-target="map" type="button">
+            <span class="quick-icon blue"><i class="fa-solid fa-map-location-dot"></i></span>
+            <span><strong>12 Orte</strong><small>Auf der Karte</small></span>
+          </button>
+          <button class="quick-card nav-jump" data-target="discover" type="button">
+            <span class="quick-icon sand"><i class="fa-solid fa-umbrella-beach"></i></span>
+            <span><strong id="favoriteCount">0 Favoriten</strong><small>Merkliste</small></span>
+          </button>
+          <button class="quick-card install-trigger" type="button">
+            <span class="quick-icon green"><i class="fa-brands fa-apple"></i></span>
+            <span><strong>Installieren</strong><small>Auf dem iPhone</small></span>
+          </button>
+        </div>
+
+        <article class="alert-card holiday-alert">
+          <div class="alert-icon"><i class="fa-solid fa-sun"></i></div>
+          <div>
+            <span class="small-label">Samstag, 15. August · Ferragosto</span>
+            <h3>Früh starten und abends reservieren</h3>
+            <p>Strände, Straßen und Restaurants können sehr voll sein. Der Plan hält euch deshalb nah an Palmadula und vermeidet an diesem Tag La Pelosa.</p>
+          </div>
+        </article>
+
+        <section class="section-block" aria-labelledby="todayTitle">
+          <div class="section-heading">
+            <div>
+              <span class="small-label">Euer Urlaub auf einen Blick</span>
+              <h2 id="todayTitle">Der rote Faden</h2>
+            </div>
+            <button class="text-button nav-jump" data-target="plan" type="button">Alle Tage <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div id="homeDayPreview" class="day-preview"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="weatherTitle">
+          <div class="section-heading">
+            <div>
+              <span class="small-label">Live bei Internetverbindung</span>
+              <h2 id="weatherTitle">Wetter in Palmadula</h2>
+            </div>
+            <button id="refreshWeather" class="icon-button subtle" type="button" aria-label="Wetter aktualisieren"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+          <div id="weatherPanel" class="weather-panel">
+            <div class="weather-skeleton"></div>
+            <div class="weather-skeleton"></div>
+            <div class="weather-skeleton"></div>
+          </div>
+          <p id="weatherNote" class="fine-print">Die Urlaubsprognose erscheint automatisch, sobald der Zeitraum in Reichweite der Wettervorhersage liegt.</p>
+        </section>
+      </section>
+
+      <section id="plan" class="view" aria-labelledby="planTitle">
+        <div class="page-heading">
+          <span class="small-label">13.–20. August 2026</span>
+          <h2 id="planTitle">Euer Reiseplan</h2>
+          <p>Bewusst grob geplant, damit ihr auf Wind, Hitze und Lust reagieren könnt.</p>
+        </div>
+        <div id="dayTabs" class="day-tabs" role="tablist" aria-label="Reisetage"></div>
+        <article id="dayHero" class="day-hero"></article>
+        <div id="timeline" class="timeline"></div>
+        <article id="dayNote" class="day-note"></article>
+      </section>
+
+      <section id="map" class="view" aria-labelledby="mapTitle">
+        <div class="page-heading map-heading">
+          <div>
+            <span class="small-label">Startpunkt: Palmadula</span>
+            <h2 id="mapTitle">Reisekarte</h2>
+          </div>
+          <button id="locateButton" class="pill-button" type="button"><i class="fa-solid fa-location-crosshairs"></i> Mein Standort</button>
+        </div>
+        <div id="leafletMap" aria-label="Interaktive Karte mit Reisezielen"></div>
+        <div id="mapOfflineNotice" class="offline-notice hidden"><i class="fa-solid fa-wifi"></i> Kartenkacheln benötigen Internet. Gespeicherte Ziele und Navigation bleiben sichtbar.</div>
+        <div class="map-legend">
+          <span><i class="legend-dot lodging"></i> Unterkunft</span>
+          <span><i class="legend-dot beach"></i> Strand</span>
+          <span><i class="legend-dot culture"></i> Stadt & Kultur</span>
+          <span><i class="legend-dot nature"></i> Natur & Sport</span>
+        </div>
+        <div id="nearbyList" class="nearby-list"></div>
+      </section>
+
+      <section id="discover" class="view" aria-labelledby="discoverTitle">
+        <div class="page-heading">
+          <span class="small-label">Strände · Städte · Essen · Sport</span>
+          <h2 id="discoverTitle">Entdecken</h2>
+        </div>
+        <label class="search-field" for="activitySearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="activitySearch" type="search" placeholder="Ort oder Aktivität suchen …" autocomplete="off">
+        </label>
+        <div id="categoryFilters" class="category-filters" aria-label="Kategorien"></div>
+        <div id="activityGrid" class="activity-grid"></div>
+        <div id="emptyActivities" class="empty-state hidden">
+          <i class="fa-solid fa-binoculars"></i>
+          <h3>Nichts gefunden</h3>
+          <p>Ändert den Filter oder den Suchbegriff.</p>
+        </div>
+      </section>
+
+      <section id="info" class="view" aria-labelledby="infoTitle">
+        <div class="page-heading">
+          <span class="small-label">Alles Wichtige griffbereit</span>
+          <h2 id="infoTitle">Reise & Checkliste</h2>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card flight-card">
+            <div class="info-card-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <div>
+              <span class="small-label">Hinflug · Donnerstag 13.08.</span>
+              <h3>Frankfurt → Olbia</h3>
+              <p><strong>Condor · 04:55–06:40 Uhr</strong></p>
+              <p>Für den frühen Abflug Ankunft am Flughafen gegen 02:30 Uhr einplanen.</p>
+            </div>
+          </article>
+          <article class="info-card flight-card">
+            <div class="info-card-icon"><i class="fa-solid fa-plane-arrival"></i></div>
+            <div>
+              <span class="small-label">Rückflug · Donnerstag 20.08.</span>
+              <h3>Olbia → Frankfurt</h3>
+              <p><strong>Lufthansa · 18:30–20:30 Uhr</strong></p>
+              <p>Abfahrt aus Palmadula gegen Mittag; Mietwagen volltanken und spätestens etwa 15:30 Uhr zurückgeben.</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="section-block" aria-labelledby="luggageTitle">
+          <div class="section-heading">
+            <div><span class="small-label">Für drei Personen</span><h2 id="luggageTitle">Gepäck</h2></div>
+          </div>
+          <div class="luggage-row">
+            <div><i class="fa-solid fa-suitcase"></i><strong>3 × 8 kg</strong><span>Kabinenkoffer</span></div>
+            <div><i class="fa-solid fa-suitcase-rolling"></i><strong>2 × 20 kg</strong><span>Aufgabegepäck gesamt</span></div>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="checklistTitle">
+          <div class="section-heading">
+            <div><span class="small-label">Wird auf dem Gerät gespeichert</span><h2 id="checklistTitle">Checkliste</h2></div>
+            <button id="resetChecklist" class="text-button" type="button">Zurücksetzen</button>
+          </div>
+          <div id="checklist" class="checklist"></div>
+        </section>
+
+        <article class="alert-card booking-alert">
+          <div class="alert-icon"><i class="fa-solid fa-ticket"></i></div>
+          <div>
+            <span class="small-label">La Pelosa · Reservierung erforderlich</span>
+            <h3>QR-Code vor dem Strandtag sichern</h3>
+            <p>Für 2026 stehen täglich 1.500 Plätze zur Verfügung. Ein Teil ist langfristig buchbar, weitere Plätze öffnen zwei Tage vorher um 09:00 Uhr.</p>
+            <a class="inline-link" href="https://spiaggialapelosa.it/en/" target="_blank" rel="noopener">Offizielle Buchungsseite <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <section class="section-block" aria-labelledby="sourcesTitle">
+          <div class="section-heading"><div><span class="small-label">Stand: Juli 2026</span><h2 id="sourcesTitle">Quellen & Hinweise</h2></div></div>
+          <div class="source-list">
+            <a href="https://spiaggialapelosa.it/en/" target="_blank" rel="noopener"><span>La Pelosa – offizielle Reservierung und Regeln</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="https://grottadinettuno.it/en/orari/" target="_blank" rel="noopener"><span>Neptungrotte – Öffnungszeiten und wetterabhängiger Zugang</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="https://www.sardegnaturismo.it/en/explore/argentiera" target="_blank" rel="noopener"><span>Sardegna Turismo – Argentiera</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="https://www.sardegnaturismo.it/en/explore/capo-caccia-isola-piana" target="_blank" rel="noopener"><span>Sardegna Turismo – Capo Caccia & Porto Conte</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="https://algheroturismo.eu/events/mese/2026-08/" target="_blank" rel="noopener"><span>Alghero Turismo – Veranstaltungskalender August 2026</span><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+          <p class="fine-print">Öffnungszeiten, Preise, Veranstaltungen und Verkehrszeiten können sich ändern. Vor kostenpflichtigen oder reservierungspflichtigen Aktivitäten bitte noch einmal die verlinkte Originalquelle prüfen.</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-target="home" type="button"><i class="fa-solid fa-house"></i><span>Home</span></button>
+      <button class="nav-item" data-target="plan" type="button"><i class="fa-solid fa-calendar-days"></i><span>Plan</span></button>
+      <button class="nav-item" data-target="map" type="button"><i class="fa-solid fa-map"></i><span>Karte</span></button>
+      <button class="nav-item" data-target="discover" type="button"><i class="fa-solid fa-compass"></i><span>Entdecken</span></button>
+      <button class="nav-item" data-target="info" type="button"><i class="fa-solid fa-circle-info"></i><span>Reise</span></button>
+    </nav>
+  </div>
+
+  <div id="installModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Dialog schließen"><i class="fa-solid fa-xmark"></i></button>
+      <div class="install-logo"><img src="assets/icon-192.png" alt=""></div>
+      <span class="small-label">In weniger als einer Minute</span>
+      <h2 id="installTitle">Auf dem iPhone installieren</h2>
+      <ol class="install-steps">
+        <li><span>1</span><div>Diese App in <strong>Safari</strong> öffnen.</div></li>
+        <li><span>2</span><div>Unten auf <strong>Teilen</strong> <i class="fa-solid fa-arrow-up-from-bracket"></i> tippen.</div></li>
+        <li><span>3</span><div><strong>„Zum Home-Bildschirm“</strong> auswählen.</div></li>
+        <li><span>4</span><div>Oben rechts auf <strong>„Hinzufügen“</strong> tippen.</div></li>
+      </ol>
+      <button id="nativeInstallButton" class="primary-button hidden" type="button"><i class="fa-solid fa-arrow-down-to-bracket"></i> Jetzt installieren</button>
+      <p class="fine-print">Für Installation und Offline-Modus muss die App über HTTPS bereitgestellt werden, zum Beispiel kostenlos mit GitHub Pages.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Sardinische Küstenillustration">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#79c7d3"/><stop offset="1" stop-color="#f3dfbf"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48b3c0"/><stop offset="1" stop-color="#0a6e79"/></linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#sky)"/>
+    
+        <path d="M0 540 C250 500 420 520 590 570 C790 630 970 600 1200 520 L1200 800 L0 800 Z" fill="url(#sea)"/>
+        <path d="M0 360 L120 320 L200 370 L280 280 L360 340 L445 250 L520 355 L620 300 L700 370 L760 310 L850 360 L930 280 L1010 350 L1100 300 L1200 360 L1200 570 L0 570 Z" fill="#d4ae78"/>
+        <path d="M80 365v180m200-250v245m240-180v185m410-250v245" stroke="#8e6d49" stroke-width="14" opacity=".65"/>
+        <path d="M0 655 C210 610 400 630 590 680 C760 720 980 705 1200 640" fill="none" stroke="#fff" stroke-width="10" opacity=".75"/>
+        
+    <path d="M0 760 C200 700 380 735 560 765 C750 800 970 780 1200 720" fill="none" stroke="#ffffff" stroke-width="8" opacity=".32"/>
+    </svg>
