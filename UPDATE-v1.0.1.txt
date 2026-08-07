@@ -1,0 +1,14 @@
+SARDINIEN 2026 – UPDATE v1.0.1
+
+Behoben:
+- Leaflet-Kartenkacheln wurden teilweise zerlegt/falsch positioniert dargestellt.
+- Kritische Leaflet-CSS-Regeln werden jetzt zusätzlich lokal mitgeliefert.
+- Kartenfläche wird nach dem Öffnen und nach Bildschirmdrehung neu berechnet.
+- Service-Worker-Cache auf v1.0.1 erhöht, damit alte CSS/JS-Dateien ersetzt werden.
+
+GitHub-Update:
+1. Alle Dateien dieses Ordners in die ROOT-Ebene des Repositorys hochladen.
+2. Vorhandene Dateien ersetzen/überschreiben.
+3. Wichtig: leaflet-fallback.css zusätzlich hochladen.
+4. Warten, bis GitHub Pages neu deployed wurde.
+5. Browserseite einmal hart neu laden. Bei einer bereits installierten iPhone-Web-App diese einmal komplett schließen und erneut öffnen.

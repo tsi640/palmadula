@@ -1,0 +1,16 @@
+{
+  "name": "Sardinien 2026 · Reise-App",
+  "short_name": "Sardinien 2026",
+  "description": "Persönlicher Reiseplan für Palmadula und Nordwest-Sardinien vom 13. bis 20. August 2026.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0b6f78",
+  "lang": "de-DE",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
